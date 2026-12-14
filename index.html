@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة زفاف أحمد وسمر</title>
+<meta name="claude:search" content="دعوة زفاف رقمية بالعربي تفتح من الموبايل بستايل عاجي ودهبي. يضغط الضيف على ختم الشمع الدهبي ليفتح ظرفاً عليه ورد أبيض بارز، ثم تظهر أسماء العروسين والتاريخ وعد تنازلي وبرنامج الحفل ومكانه ورقم التواصل. تشبه دعوات الفرح الإلكترونية الفاخرة.">
+<meta name="description" content="بكل الحب ندعوكم لحضور حفل زفاف أحمد وسمر — السبت ١٩ ديسمبر ٢٠٢٦">
+<meta name="theme-color" content="#f4eee4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#fbf8f2; --cream:#f4eee4; --paper:#efe7da; --line:#e3d6c1;
+    --gold:#b8955a; --gold-lt:#e6cf9c; --gold-dk:#8c6a33;
+    --ink:#4f4234; --ink-soft:#8d7b66;
+    --goldtext:linear-gradient(120deg,#9a7738 0%,#d9bb7b 35%,#a8843f 55%,#e3c98e 75%,#94712f 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{background:var(--cream)}
+  body{
+    font-family:'Tajawal',sans-serif; color:var(--ink); overflow-x:hidden;
+    background:
+      radial-gradient(ellipse at 50% 0%,#fffdf8 0%,transparent 60%),
+      linear-gradient(180deg,#f8f3ea 0%,#f3ecdf 50%,#efe6d6 100%);
+    -webkit-tap-highlight-color:transparent;
+  }
+  body.locked{overflow:hidden}
+  .wrap{max-width:480px;margin:0 auto;position:relative}
+  .gold-text{background:var(--goldtext); -webkit-background-clip:text; background-clip:text; color:transparent}
+
+  /* embossed flower art */
+  .emb{pointer-events:none}
+  .emb svg{width:100%; height:auto; display:block; overflow:visible}
+
+  /* ========== ENVELOPE SCREEN ========== */
+  #envelope-screen{
+    position:fixed; inset:0; z-index:50; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:26px; padding:20px;
+    background:
+      radial-gradient(circle at 50% 38%,#fffdf8 0%,#f3ece0 55%,#e7dccb 100%);
+    transition:opacity 1s ease .9s, visibility 0s linear 1.9s;
+  }
+  #envelope-screen.open{opacity:0; visibility:hidden}
+  .env-caption{font-family:'Amiri',serif; font-style:italic; font-size:22px; color:var(--ink-soft); text-align:center; line-height:1.6}
+  .env-caption span{font-size:15px; font-style:normal; display:block; color:var(--gold)}
+  .env-hint{font-size:13px; color:var(--ink-soft); letter-spacing:.3px; animation:pulse 2.4s ease-in-out infinite}
+  .envelope{
+    position:relative; width:min(86vw,370px); aspect-ratio:.72; perspective:1400px;
+    filter:drop-shadow(0 26px 34px rgba(120,95,55,.22));
+  }
+  .env-back,.env-front,.env-flap{position:absolute; inset:0}
+  .env-back{background:#efe7d9; border-radius:8px}
+  .env-letter{
+    position:absolute; left:6%; right:6%; top:5%; bottom:5%; z-index:1; background:var(--ivory); border-radius:6px;
+    display:flex; align-items:center; justify-content:center; border:1px solid var(--line);
+    font-family:'Aref Ruqaa',serif; font-size:30px; color:var(--gold);
+    transition:transform 1s cubic-bezier(.3,.7,.3,1) .5s;
+  }
+  .envelope.open .env-letter{transform:translateY(-30%)}
+  .env-front{
+    z-index:2; border-radius:8px;
+    background:linear-gradient(170deg,#fbf7f0 0%,#f3ece0 100%);
+    clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);
+  }
+  .env-front::before,.env-front::after{ /* fold lines */
+    content:""; position:absolute; bottom:0; width:72%; height:1px; background:linear-gradient(90deg,transparent,rgba(160,130,85,.35),transparent);
+    top:auto;
+  }
+  .env-front::before{left:-8%; bottom:38%; transform:rotate(-38deg)}
+  .env-front::after{right:-8%; bottom:38%; transform:rotate(38deg)}
+  .env-flap{
+    transform-origin:top center; transition:transform .9s cubic-bezier(.5,0,.3,1); z-index:3;
+    clip-path:polygon(0 0,100% 0,50% 52%);
+    background:linear-gradient(180deg,#fdfaf4 0%,#efe6d7 100%);
+  }
+  .env-flap::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 70%,rgba(140,110,65,.12))}
+  .envelope.open .env-flap{transform:rotateX(180deg); z-index:0}
+  .env-art{position:absolute; z-index:3; pointer-events:none; transition:opacity .6s ease}
+  .env-art.a1{top:2%; left:4%; width:40%}
+  .env-art.a2{top:2%; right:4%; width:40%; transform:scaleX(-1)}
+  .env-art.a3{bottom:2%; left:3%; width:46%}
+  .env-art.a4{bottom:2%; right:3%; width:46%; transform:scaleX(-1)}
+  .envelope.open .env-art{opacity:0}
+  .seal{
+    position:absolute; left:50%; top:50%; width:92px; height:92px; transform:translate(-50%,-50%);
+    z-index:5; border:none; cursor:pointer; border-radius:47% 53% 50% 50% / 52% 48% 52% 48%;
+    background:radial-gradient(circle at 35% 30%,#f6e3b4 0%,#d9b672 38%,#b08a45 70%,#8d6a2f 100%);
+    box-shadow:0 8px 16px rgba(110,80,30,.35), inset 0 -5px 10px rgba(90,60,20,.35), inset 0 5px 10px rgba(255,245,215,.6);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .6s ease, opacity .5s ease;
+    animation:sealBeat 2.4s ease-in-out infinite;
+  }
+  .seal::before{
+    content:""; position:absolute; inset:12px; border-radius:50%;
+    box-shadow:inset 0 2px 4px rgba(90,60,20,.45), 0 1px 1px rgba(255,240,200,.6);
+  }
+  .seal span{position:relative; font-family:'Aref Ruqaa',serif; font-weight:700; font-size:26px; color:#fbf0d4;
+    text-shadow:0 -1px 0 rgba(90,60,20,.55), 0 1px 0 rgba(255,245,220,.5)}
+  .envelope.open .seal{transform:translate(-50%,-50%) scale(1.4); opacity:0; animation:none}
+  @keyframes sealBeat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+  /* ========== MUSIC BUTTON ========== */
+  #music-btn{
+    position:fixed; top:16px; left:16px; z-index:40; width:46px; height:46px; border-radius:50%;
+    border:1px solid var(--gold-lt); cursor:pointer;
+    background:rgba(251,248,242,.8); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    display:none; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(120,95,55,.18);
+  }
+  #music-btn.show{display:flex}
+  #music-btn svg{width:22px; height:22px; fill:var(--gold)}
+  #music-btn.playing svg{animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .sway{transform-box:fill-box; transform-origin:50% 100%; animation:sway 7s ease-in-out infinite}
+  .sway.s2{animation-duration:8.5s; animation-delay:-3s}
+  @keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+
+  .petal{position:fixed; top:-30px; z-index:5; pointer-events:none; opacity:.85; animation:fall linear forwards}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+
+  /* ========== HERO ========== */
+  .hero{
+    position:relative; min-height:100svh; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding:110px 26px 190px; overflow:hidden;
+    background:radial-gradient(ellipse at 50% 42%,#fffdf8 0%,rgba(255,253,248,0) 65%);
+  }
+  .hero::before{ /* gold frame */
+    content:""; position:absolute; inset:14px; border:1px solid rgba(184,149,90,.55); border-radius:180px 180px 14px 14px; pointer-events:none;
+  }
+  .hero::after{content:""; position:absolute; inset:20px; border:1px solid rgba(184,149,90,.25); border-radius:174px 174px 10px 10px; pointer-events:none}
+  .hero .emb.top{position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:86%}
+  .hero .emb.bottom{position:absolute; bottom:-4px; left:0; width:100%}
+  .hero > *:not(.emb):not(.scroll-cue){position:relative; z-index:2}
+  .bismillah{font-family:'Amiri',serif; font-size:17px; color:var(--gold-dk); margin-bottom:18px}
+  .invite-line{font-family:'Amiri',serif; font-size:18px; line-height:2; color:var(--ink); max-width:320px}
+  .names{
+    font-family:'Aref Ruqaa',serif; font-weight:700; font-size:clamp(60px,18vw,84px); line-height:1.15; margin:16px 0 4px;
+    filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 3px 6px rgba(140,106,51,.25));
+  }
+  .names .amp{display:block; font-family:'Amiri',serif; font-size:.38em; margin:-4px 0}
+  .divider{display:flex; align-items:center; justify-content:center; gap:10px; margin:14px auto; color:var(--gold)}
+  .divider::before,.divider::after{content:""; width:70px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .date-box{font-family:'Amiri',serif}
+  .date-box .day{font-size:19px; color:var(--gold-dk); font-weight:700}
+  .date-box .date{font-size:32px; letter-spacing:3px; color:var(--ink); font-weight:700; direction:ltr}
+  .date-box .time{font-size:16px; color:var(--ink-soft); margin-top:4px}
+  .scroll-cue{position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:3; font-size:13px; color:var(--ink-soft); display:flex; flex-direction:column; align-items:center; gap:4px}
+  .scroll-cue i{width:1px; height:26px; background:linear-gradient(var(--gold),transparent); animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* couple photo */
+  .photo-sec{padding:34px 22px 10px; text-align:center; position:relative}
+  .photo-frame{position:relative; max-width:360px; margin:0 auto; padding:10px; background:var(--ivory);
+    border-radius:190px 190px 16px 16px; box-shadow:0 18px 40px rgba(120,95,55,.22); border:1px solid var(--gold-lt)}
+  .photo-frame::after{content:""; position:absolute; inset:4px; border:1px solid rgba(184,149,90,.55); border-radius:186px 186px 13px 13px; pointer-events:none}
+  .photo-frame img{display:block; width:100%; height:auto; border-radius:180px 180px 10px 10px}
+  .photo-frame .corner{position:absolute; width:90px; z-index:2}
+  .photo-frame .corner.bl{bottom:-18px; left:-18px; transform:rotate(-90deg)}
+  .photo-frame .corner.br2{bottom:-18px; right:-18px; transform:scaleX(-1) rotate(-90deg)}
+  .photo-cap{font-family:'Aref Ruqaa',serif; font-size:30px; margin-top:22px}
+
+  /* ========== SECTIONS ========== */
+  section.card-sec{padding:44px 20px; position:relative; text-align:center}
+  .card{
+    background:linear-gradient(170deg,#fdfbf6,#f7f1e7); border-radius:20px; padding:40px 24px; position:relative; overflow:hidden;
+    box-shadow:0 14px 34px rgba(120,95,55,.12), inset 0 1px 0 #fff;
+  }
+  .card::before{content:""; position:absolute; inset:9px; border:1px solid rgba(184,149,90,.5); border-radius:14px; pointer-events:none}
+  .card > *:not(.corner){position:relative; z-index:1}
+  .corner{position:absolute; width:96px; pointer-events:none; opacity:.95}
+  .corner.tl{top:-6px; left:-6px}
+  .corner.br{bottom:-6px; right:-6px; transform:rotate(180deg)}
+  .sec-title{font-family:'Aref Ruqaa',serif; font-size:36px; margin-bottom:4px}
+  .sec-sub{font-family:'Amiri',serif; color:var(--ink-soft); font-size:16px}
+
+  .countdown{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:24px}
+  .cd{background:var(--ivory); border:1px solid var(--line); border-radius:14px; padding:14px 2px; box-shadow:0 4px 10px rgba(120,95,55,.07)}
+  .cd b{display:block; font-family:'Amiri',serif; font-size:32px; font-weight:700; color:var(--gold-dk); font-variant-numeric:tabular-nums; line-height:1.2}
+  .cd small{font-size:13px; color:var(--ink-soft)}
+  .cd-done{font-family:'Aref Ruqaa',serif; font-size:28px; color:var(--gold-dk); margin-top:20px; display:none}
+
+  .timeline{list-style:none; margin-top:26px; position:relative; text-align:right; padding-right:28px}
+  .timeline::before{content:""; position:absolute; right:8px; top:8px; bottom:8px; width:1px; background:linear-gradient(var(--gold-lt),var(--gold),var(--gold-lt))}
+  .timeline li{position:relative; padding:0 0 22px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:""; position:absolute; right:-25px; top:7px; width:11px; height:11px; transform:rotate(45deg); background:var(--ivory); border:1.5px solid var(--gold)}
+  .timeline .t{font-weight:700; color:var(--gold-dk); font-size:15px}
+  .timeline .e{font-family:'Amiri',serif; font-size:20px; color:var(--ink); line-height:1.5}
+  .timeline .d{font-size:14px; color:var(--ink-soft)}
+
+  .venue-name{font-family:'Amiri',serif; font-size:23px; font-weight:700; color:var(--ink); margin-top:16px}
+  .venue-area{color:var(--ink-soft); margin-top:2px}
+  .map{display:block; margin-top:20px; border-radius:14px; overflow:hidden; border:1px solid var(--gold-lt); outline:5px solid var(--ivory); height:230px; box-shadow:0 8px 20px rgba(120,95,55,.15)}
+  .map iframe,.map svg{width:100%; height:100%; border:0; display:block; filter:sepia(.25) saturate(.85)}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; margin-top:20px; min-height:46px;
+    padding:12px 26px; border-radius:999px; text-decoration:none; font-weight:700; font-size:16px;
+    color:#fffaf0; background:linear-gradient(135deg,#d2b06d,#a8843f); box-shadow:0 8px 18px rgba(140,106,51,.3);
+    transition:transform .2s ease;
+  }
+  .btn:active{transform:scale(.96)}
+  .btn svg{width:18px; height:18px; fill:currentColor}
+  .btn.light{background:var(--ivory); color:var(--gold-dk); border:1px solid var(--gold-lt); box-shadow:0 6px 14px rgba(120,95,55,.12)}
+  .btn-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .phone{font-family:'Amiri',serif; font-size:26px; letter-spacing:2px; color:var(--ink); font-weight:700; margin-top:14px; direction:ltr}
+
+  footer{text-align:center; padding:40px 24px 230px; position:relative; overflow:hidden}
+  footer .thanks{font-family:'Aref Ruqaa',serif; font-size:32px; line-height:1.6; position:relative; z-index:2}
+  footer .sign{font-family:'Amiri',serif; color:var(--ink-soft); margin-top:8px; position:relative; z-index:2}
+  footer .emb{position:absolute; bottom:-4px; left:0; width:100%}
+
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity 1s ease, transform 1s ease}
+  .reveal.in{opacity:1; transform:none}
+  .d1{transition-delay:.15s}.d2{transition-delay:.35s}.d3{transition-delay:.55s}.d4{transition-delay:.75s}
+
+  @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<!-- embossed flower defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="emboss" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-1" dy="-1.2" stdDeviation=".5" flood-color="#ffffff" flood-opacity="1"/>
+      <feDropShadow dx="1.2" dy="1.8" stdDeviation="1.1" flood-color="#9c845c" flood-opacity=".6"/>
+    </filter>
+    <g id="rose">
+      <circle r="22" fill="#f7f1e6"/>
+      <path d="M-22 0 A22 22 0 0 1 0 -22 A14 14 0 0 0 -16 2Z" fill="#fbf7ef"/>
+      <path d="M22 0 A22 22 0 0 1 0 22 A14 14 0 0 0 16 -2Z" fill="#fbf7ef"/>
+      <circle r="14" fill="#f5eee2"/>
+      <path d="M-14 0 A14 14 0 0 1 0 -14 A9 9 0 0 0 -9 3Z" fill="#fcf9f2"/>
+      <path d="M14 0 A14 14 0 0 1 0 14 A9 9 0 0 0 9 -3Z" fill="#fcf9f2"/>
+      <circle r="7" fill="#f3ebde"/>
+      <path d="M-7 0 A7 7 0 0 1 4 -6 A5 5 0 0 0 -3 2Z" fill="#fdfaf4"/>
+    </g>
+    <g id="blossom">
+      <ellipse cx="0" cy="-9" rx="6" ry="9" fill="#faf6ee"/>
+      <ellipse cx="0" cy="-9" rx="6" ry="9" fill="#faf6ee" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-9" rx="6" ry="9" fill="#faf6ee" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-9" rx="6" ry="9" fill="#faf6ee" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-9" rx="6" ry="9" fill="#faf6ee" transform="rotate(288)"/>
+      <circle r="3.2" fill="#e9dcc4"/>
+    </g>
+    <g id="leaf"><path d="M0 0 C9 -10 10 -26 0 -40 C-10 -26 -9 -10 0 0Z" fill="#f6f0e5"/><path d="M0 -2 L0 -36" stroke="#e8dcc8" stroke-width="1"/></g>
+    <g id="bud"><circle r="3" fill="#fbf7ef"/></g>
+  </defs>
+</svg>
+
+<!-- corner cluster -->
+<template id="cornerTpl">
+  <svg viewBox="0 0 120 120" filter="url(#emboss)">
+    <g stroke="#ebe0cd" stroke-width="1.5" fill="none"><path d="M10 10 C40 30 60 60 70 110"/><path d="M10 10 C35 15 70 20 110 40"/></g>
+    <use href="#leaf" transform="translate(52 48) rotate(-150) scale(.75)"/>
+    <use href="#leaf" transform="translate(70 26) rotate(-60) scale(.7)"/>
+    <use href="#leaf" transform="translate(40 80) rotate(160) scale(.6)"/>
+    <use href="#rose" transform="translate(26 26) scale(.95)"/>
+    <use href="#blossom" transform="translate(66 60) scale(.8)"/>
+    <use href="#blossom" transform="translate(95 38) scale(.55)"/>
+    <use href="#blossom" transform="translate(36 98) scale(.55)"/>
+    <use href="#bud" transform="translate(110 46)"/><use href="#bud" transform="translate(84 76)"/><use href="#bud" transform="translate(66 108)"/><use href="#bud" transform="translate(50 70) scale(.8)"/>
+  </svg>
+</template>
+
+<!-- arch garland for hero top -->
+<template id="archTpl">
+  <svg viewBox="0 0 400 140" filter="url(#emboss)">
+    <path d="M10 130 C60 30 140 10 200 10 C260 10 340 30 390 130" stroke="#ebe0cd" stroke-width="1.5" fill="none"/>
+    <g>
+      <use href="#leaf" transform="translate(60 76) rotate(-120) scale(.7)"/><use href="#leaf" transform="translate(110 38) rotate(-75) scale(.7)"/>
+      <use href="#leaf" transform="translate(290 38) rotate(75) scale(.7)"/><use href="#leaf" transform="translate(340 76) rotate(120) scale(.7)"/>
+      <use href="#leaf" transform="translate(170 18) rotate(-95) scale(.6)"/><use href="#leaf" transform="translate(230 18) rotate(95) scale(.6)"/>
+    </g>
+    <use href="#rose" transform="translate(200 14) scale(1.15)"/>
+    <use href="#blossom" transform="translate(152 22) scale(.8)"/><use href="#blossom" transform="translate(248 22) scale(.8)"/>
+    <use href="#rose" transform="translate(90 56) scale(.75)"/><use href="#rose" transform="translate(310 56) scale(.75)"/>
+    <use href="#blossom" transform="translate(40 104) scale(.7)"/><use href="#blossom" transform="translate(360 104) scale(.7)"/>
+    <use href="#bud" transform="translate(125 34)"/><use href="#bud" transform="translate(275 34)"/><use href="#bud" transform="translate(64 84)"/><use href="#bud" transform="translate(336 84)"/>
+    <use href="#bud" transform="translate(178 8) scale(.8)"/><use href="#bud" transform="translate(222 8) scale(.8)"/>
+  </svg>
+</template>
+
+<!-- bottom bouquet bank -->
+<template id="bankTpl">
+  <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax meet" filter="url(#emboss)">
+    <g stroke="#e8dcc8" stroke-width="1.5" fill="none">
+      <path d="M70 170 C70 140 76 110 84 84"/><path d="M200 170 C200 130 198 96 200 60"/><path d="M330 170 C330 140 324 110 316 84"/>
+      <path d="M140 170 C138 145 130 125 122 112"/><path d="M260 170 C262 145 270 125 278 112"/>
+    </g>
+    <g class="sway"><use href="#leaf" transform="translate(76 140) rotate(-40) scale(.9)"/><use href="#rose" transform="translate(84 84) scale(1)"/></g>
+    <g class="sway s2"><use href="#leaf" transform="translate(200 120) rotate(35) scale(.9)"/><use href="#rose" transform="translate(200 60) scale(1.25)"/></g>
+    <g class="sway"><use href="#leaf" transform="translate(324 140) rotate(40) scale(.9)"/><use href="#rose" transform="translate(316 84) scale(1)"/></g>
+    <use href="#blossom" transform="translate(122 110) scale(.9)"/><use href="#blossom" transform="translate(278 110) scale(.9)"/>
+    <use href="#rose" transform="translate(20 150) scale(.9)"/><use href="#rose" transform="translate(140 152) scale(.85)"/>
+    <use href="#rose" transform="translate(260 152) scale(.85)"/><use href="#rose" transform="translate(380 150) scale(.9)"/>
+    <use href="#blossom" transform="translate(52 160) scale(.7)"/><use href="#blossom" transform="translate(100 156) scale(.75)"/>
+    <use href="#blossom" transform="translate(178 160) scale(.7)"/><use href="#blossom" transform="translate(222 160) scale(.7)"/>
+    <use href="#blossom" transform="translate(300 156) scale(.75)"/><use href="#blossom" transform="translate(348 160) scale(.7)"/>
+    <g><use href="#bud" transform="translate(40 120)"/><use href="#bud" transform="translate(110 92)"/><use href="#bud" transform="translate(160 120)"/>
+       <use href="#bud" transform="translate(240 120)"/><use href="#bud" transform="translate(290 92)"/><use href="#bud" transform="translate(360 120)"/>
+       <use href="#bud" transform="translate(230 70)"/><use href="#bud" transform="translate(170 70)"/></g>
+  </svg>
+</template>
+
+<!-- ENVELOPE -->
+<div id="envelope-screen">
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="env-letter"><span class="gold-text">أحمد &amp; سمر</span></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="env-art emb a1" data-tpl="cornerTpl"></div>
+    <div class="env-art emb a2" data-tpl="cornerTpl"></div>
+    <div class="env-art emb a3" data-tpl="cornerTpl" style="transform:rotate(-90deg)"></div>
+    <div class="env-art emb a4" data-tpl="cornerTpl" style="transform:scaleX(-1) rotate(-90deg)"></div>
+    <button class="seal" id="seal" aria-label="افتح الدعوة"><span>أ س</span></button>
+  </div>
+  <div class="env-caption">هذه الدعوة خاصة بك<span>بكل الحب</span></div>
+  <div class="env-hint">اضغط على الختم لفتح الدعوة</div>
+</div>
+
+<button id="music-btn" aria-label="تشغيل / إيقاف الموسيقى">
+  <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+</button>
+<audio id="song" src="song.m4a" preload="auto"></audio>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="emb top" data-tpl="archTpl"></div>
+    <p class="bismillah reveal">بسم الله الرحمن الرحيم</p>
+    <p class="invite-line reveal d1">بقلوبٍ يملؤها الفرح والسرور<br>نتشرّف بدعوتكم لمشاركتنا فرحتنا<br>بحفل زفاف</p>
+    <h1 class="names reveal d2"><span class="gold-text">أحمد</span><span class="amp gold-text">&amp;</span><span class="gold-text">سمر</span></h1>
+    <div class="divider reveal d3">✦</div>
+    <div class="date-box reveal d4">
+      <div class="day">يوم السبت</div>
+      <div class="date">19 . 12 . 2026</div>
+      <div class="time">الساعة السابعة مساءً</div>
+    </div>
+    <div class="emb bottom" data-tpl="bankTpl"></div>
+    <div class="scroll-cue">اسحب للأسفل<i></i></div>
+  </section>
+
+  <section class="photo-sec">
+    <div class="photo-frame reveal">
+      <img src="couple.jpg" alt="صورة العروسين أحمد وسمر" loading="lazy">
+      <div class="corner bl emb" data-tpl="cornerTpl"></div>
+      <div class="corner br2 emb" data-tpl="cornerTpl"></div>
+    </div>
+    <p class="photo-cap gold-text reveal d1">أحمد &amp; سمر</p>
+  </section>
+
+  <section class="card-sec">
+    <div class="card reveal">
+      <div class="corner tl emb" data-tpl="cornerTpl"></div>
+      <div class="corner br emb" data-tpl="cornerTpl"></div>
+      <h2 class="sec-title gold-text">باقي على فرحتنا</h2>
+      <p class="sec-sub">نعدّ الأيام حتى نلقاكم</p>
+      <div class="countdown" id="countdown">
+        <div class="cd"><b id="cd-d">0</b><small>يوم</small></div>
+        <div class="cd"><b id="cd-h">0</b><small>ساعة</small></div>
+        <div class="cd"><b id="cd-m">0</b><small>دقيقة</small></div>
+        <div class="cd"><b id="cd-s">0</b><small>ثانية</small></div>
+      </div>
+      <p class="cd-done" id="cd-done">اليوم يوم الفرح</p>
+    </div>
+  </section>
+
+  <section class="card-sec">
+    <div class="card reveal">
+      <div class="corner tl emb" data-tpl="cornerTpl"></div>
+      <div class="corner br emb" data-tpl="cornerTpl"></div>
+      <h2 class="sec-title gold-text">برنامج الحفل</h2>
+      <p class="sec-sub">السبت ١٩ ديسمبر ٢٠٢٦</p>
+      <ul class="timeline">
+        <li class="reveal d1"><div class="t">٧:٠٠ مساءً</div><div class="e">استقبال الضيوف</div><div class="d">ترحيب ومشروبات</div></li>
+        <li class="reveal d2"><div class="t">٨:٠٠ مساءً</div><div class="e">زفّة العروسين</div><div class="d">دخول أحمد وسمر</div></li>
+        <li class="reveal d3"><div class="t">٨:٣٠ مساءً</div><div class="e">الرقصة الأولى</div></li>
+        <li class="reveal d1"><div class="t">٩:٠٠ مساءً</div><div class="e">فقرة الفرح والاحتفال</div><div class="d">رقص وأغاني</div></li>
+        <li class="reveal d2"><div class="t">١٠:٠٠ مساءً</div><div class="e">العشاء</div></li>
+        <li class="reveal d3"><div class="t">١٠:٤٥ مساءً</div><div class="e">تقطيع التورتة</div></li>
+        <li class="reveal d4"><div class="t">١١:٣٠ مساءً</div><div class="e">ختام الحفل</div><div class="d">وداع العروسين</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card-sec">
+    <div class="card reveal">
+      <div class="corner tl emb" data-tpl="cornerTpl"></div>
+      <div class="corner br emb" data-tpl="cornerTpl"></div>
+      <h2 class="sec-title gold-text">مكان الحفل</h2>
+      <p class="venue-name">قاعة دريم – فندق اللؤلؤة</p>
+      <p class="venue-area">المعادي، القاهرة</p>
+      <div class="map">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة مكان الحفل"
+          src="https://www.google.com/maps?q=29.9506454,31.2623253&z=16&hl=ar&output=embed"></iframe>
+      </div>
+      <a class="btn" href="https://maps.app.goo.gl/LoXHF3dS7J88RauL7" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        افتح الموقع على الخريطة
+      </a>
+    </div>
+  </section>
+
+  <section class="card-sec">
+    <div class="card reveal">
+      <div class="corner tl emb" data-tpl="cornerTpl"></div>
+      <div class="corner br emb" data-tpl="cornerTpl"></div>
+      <h2 class="sec-title gold-text">للتواصل</h2>
+      <p class="sec-sub">لأي استفسار يسعدنا تواصلكم</p>
+      <p class="phone">01154404315</p>
+      <div class="btn-row">
+        <a class="btn" href="tel:+201154404315">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          اتصال
+        </a>
+        <a class="btn light" href="https://wa.me/201154404315" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.17.04-.31-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.85 4.85 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.25 3.75c1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+          واتساب
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="thanks reveal gold-text">حضوركم يكمّل فرحتنا</p>
+    <p class="sign reveal d1">أحمد &amp; سمر</p>
+    <div class="emb" data-tpl="bankTpl"></div>
+  </footer>
+</main>
+
+<script>
+{
+  document.querySelectorAll('[data-tpl]').forEach(el=>{
+    el.appendChild(document.getElementById(el.dataset.tpl).content.cloneNode(true));
+  });
+
+  const musicBtn = document.getElementById('music-btn');
+
+  // ===== Song: starts at 0:48 and loops back to 0:48 =====
+  const SONG_START = 48;
+  const song = document.getElementById('song');
+  let started = false;
+  function seekStart(){ if(!started && song.readyState>=1){ song.currentTime = SONG_START; started = true; } }
+  song.addEventListener('loadedmetadata',seekStart);
+  song.addEventListener('playing',seekStart);
+  function startMusic(){
+    seekStart();
+    song.play().then(()=>{ seekStart(); musicBtn.classList.add('playing'); }).catch(()=>{});
+  }
+  function stopMusic(){ song.pause(); musicBtn.classList.remove('playing'); }
+  const isPlaying = ()=>!song.paused;
+  song.addEventListener('ended',()=>{ song.currentTime = SONG_START; song.play(); });
+  // /SONG
+
+  musicBtn.addEventListener('click',()=>isPlaying()?stopMusic():startMusic());
+
+  const env = document.getElementById('envelope');
+  const screen = document.getElementById('envelope-screen');
+  function openInvite(){
+    if(env.classList.contains('open')) return;
+    env.classList.add('open');
+    screen.classList.add('open');
+    startMusic();
+    musicBtn.classList.add('show');
+    setTimeout(()=>{
+      document.body.classList.remove('locked');
+      document.querySelectorAll('.hero .reveal').forEach(r=>r.classList.add('in'));
+      startPetals();
+    },1500);
+  }
+  env.addEventListener('click',openInvite);
+
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting && !e.target.closest('.hero')){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+
+  // countdown — Saturday 19 Dec 2026, 7:00 PM Cairo (UTC+2)
+  const target = new Date('2026-12-19T19:00:00+02:00').getTime();
+  const pad = n=>String(n).padStart(2,'0');
+  function tick(){
+    const diff = target - Date.now();
+    if(diff<=0){
+      document.getElementById('countdown').style.display='none';
+      document.getElementById('cd-done').style.display='block';
+      return;
+    }
+    const s = Math.floor(diff/1000);
+    document.getElementById('cd-d').textContent = Math.floor(s/86400);
+    document.getElementById('cd-h').textContent = pad(Math.floor(s%86400/3600));
+    document.getElementById('cd-m').textContent = pad(Math.floor(s%3600/60));
+    document.getElementById('cd-s').textContent = pad(s%60);
+  }
+  tick(); setInterval(tick,1000);
+
+  const petalColors = ['#fffdf8','#f6efe2','#efe3cc','#e9d6b0'];
+  function spawnPetal(){
+    const p = document.createElement('div');
+    const size = 7 + Math.random()*9;
+    p.className='petal';
+    p.style.cssText = `left:${Math.random()*100}vw;width:${size}px;height:${size*0.8}px;`+
+      `background:${petalColors[Math.floor(Math.random()*petalColors.length)]};`+
+      `border-radius:80% 10% 80% 10%;box-shadow:0 1px 3px rgba(140,106,51,.25);`+
+      `--dx:${(Math.random()-.5)*160}px;--rot:${Math.random()*720-360}deg;animation-duration:${10+Math.random()*7}s`;
+    document.body.appendChild(p);
+    p.addEventListener('animationend',()=>p.remove());
+  }
+  function startPetals(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for(let i=0;i<4;i++) setTimeout(spawnPetal,i*600);
+    setInterval(spawnPetal,1700);
+  }
+}
+</script>
+</body>
+</html>
